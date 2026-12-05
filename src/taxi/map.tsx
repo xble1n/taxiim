@@ -81,7 +81,9 @@ async function styleFor(mode: MapMode) {
     type: "raster",
     tiles: [new URL(SAT_TILES, window.location.origin).toString()],
     tileSize: 256,
-    maxzoom: 19,
+    // Satellite photos for Kosovo stop at zoom 18: zoom 19 tiles are the provider's grey
+    // "Map data not yet available" image. Closer than 18 the zoom-18 photo is enlarged.
+    maxzoom: 18,
     attribution: "Imagery © Esri, Maxar, Earthstar Geographics",
   };
   if (mode === "streets") return DARK_STYLE;
